@@ -59,7 +59,8 @@ function Navbar() {
     <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <nav className="navbar__inner container" aria-label="Navigation principale">
         <a href="#home" className="navbar__logo" onClick={closeMenu}>
-          SA<span>.</span>
+          <img src="/sersif.png" width="32" height="32" alt="" />
+          <span>Sersif<span className="navbar__given-name"> Abdeljalil</span></span>
         </a>
 
         <ul className={`navbar__links ${menuOpen ? 'navbar__links--open' : ''}`}>

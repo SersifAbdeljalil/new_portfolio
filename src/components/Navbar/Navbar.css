@@ -20,13 +20,26 @@
 }
 
 .navbar__logo {
-  font-size: var(--fs-lg);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 1.125rem;
   font-weight: 700;
-  letter-spacing: 1px;
 }
 
-.navbar__logo span {
+.navbar__logo img {
+  border-radius: 8px;
+}
+
+.navbar__given-name {
   color: var(--accent);
+}
+
+@media (max-width: 1100px) {
+  .navbar__given-name {
+    display: none;
+  }
 }
 
 .navbar__links {
@@ -133,7 +146,7 @@
   transform: translateY(-8px) rotate(-45deg);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .navbar__burger {
     display: flex;
     margin-left: var(--space-xs);

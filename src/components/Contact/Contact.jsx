@@ -16,9 +16,10 @@ const INFOS = [
 
 const EMPTY_FORM = { name: '', email: '', subject: '', message: '' }
 
-// FormSubmit relaie le message vers EMAIL, sans serveur ni compte.
-// Le tout premier envoi déclenche un email d'activation à confirmer une seule fois.
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${EMAIL}`
+// Web3Forms relaie le message vers l'email lié à cette clé.
+// La clé est publique par conception : elle ne permet que d'envoyer vers ta boîte.
+const FORM_ENDPOINT = 'https://api.web3forms.com/submit'
+const WEB3FORMS_KEY = 'COLLER_LA_CLE_ICI'
 
 function Contact() {
   const [form, setForm] = useState(EMPTY_FORM)
@@ -40,15 +41,16 @@ function Contact() {
         // Abandon après 15 s si le service ne répond pas : affiche l'erreur
         signal: AbortSignal.timeout(15000),
         body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: form.subject || `Portfolio – message de ${form.name}`,
+          from_name: 'Portfolio Sersif Abdeljalil',
           name: form.name,
-          email: form.email, // FormSubmit s'en sert comme adresse de réponse
+          email: form.email, // devient l'adresse de réponse
           message: form.message,
-          _subject: form.subject || `Portfolio – message de ${form.name}`,
-          _template: 'table',
         }),
       })
       const data = await res.json()
-      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message)
+      if (!res.ok || !data.success) throw new Error(data.message)
       setStatus('success')
       setForm(EMPTY_FORM)
     } catch {
