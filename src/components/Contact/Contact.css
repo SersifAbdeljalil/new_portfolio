@@ -1,0 +1,126 @@
+.contact {
+  background-color: var(--bg);
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* Infos */
+.contact__lead {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.contact__intro > p {
+  color: var(--text-muted);
+  margin: var(--space-xs) 0 var(--space-md);
+}
+
+.contact__infos {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.contact__info {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-sm);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background-color: var(--bg-alt);
+}
+
+.contact__info-label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+}
+
+.contact__info a {
+  transition: color var(--transition);
+  overflow-wrap: anywhere;
+}
+
+.contact__info a:hover {
+  color: var(--blue);
+}
+
+/* Formulaire */
+.contact__form {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--bg-alt);
+}
+
+.contact__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.contact__field {
+  display: grid;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.contact__field input,
+.contact__field textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--bg);
+  font-size: var(--fs-base);
+  transition: border-color var(--transition);
+}
+
+.contact__field textarea {
+  resize: vertical;
+}
+
+.contact__field input:focus,
+.contact__field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.contact__submit {
+  justify-self: start;
+}
+
+.contact__sent {
+  font-size: var(--fs-sm);
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .contact__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .contact__row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact__form {
+    padding: var(--space-sm);
+  }
+
+  .contact__submit {
+    justify-self: stretch;
+  }
+}

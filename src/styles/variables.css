@@ -1,15 +1,24 @@
 /* Palette, typographie et espacements partagés par tous les composants */
 :root {
-  /* Couleurs */
-  --navy: #002369;        /* fond principal */
-  --navy-dark: #001a4f;   /* sections alternées, cartes */
-  --navy-light: #0a3a8c;  /* bordures, survol */
-  --blue: #007eff;        /* boutons, liens */
+  /* Couleurs de la marque (identiques dans les 2 modes) */
+  --navy: #002369;
+  --navy-dark: #001a4f;
+  --navy-light: #0a3a8c;
+  --blue: #007eff;
   --blue-hover: #0066d1;
-  --green: #96d228;       /* accents uniquement (jamais texte sur blanc) */
+  --green: #96d228;
   --white: #ffffff;
+
+  /* Couleurs du thème : mode nuit par défaut */
+  color-scheme: dark;
+  --bg: var(--navy);            /* fond principal */
+  --bg-alt: var(--navy-dark);   /* sections alternées, cartes */
+  --border: var(--navy-light);  /* bordures */
   --text: #ffffff;
   --text-muted: #b8c4e0;
+  --accent: var(--green);       /* texte et bordures d'accent */
+  --on-accent: var(--navy);     /* texte posé sur un fond --accent */
+  --nav-bg: rgba(0, 26, 79, 0.97);
 
   /* Typographie */
   --font-main: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -37,4 +46,18 @@
   /* Effets */
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   --transition: 0.3s ease;
+}
+
+/* Mode jour : seules les couleurs du thème changent */
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-alt: #eef2f9;
+  --border: #d3dbea;
+  --text: #0b1b3f;
+  --text-muted: #4a5878;
+  --accent: #4d7c0f;   /* vert foncé : lisible sur fond clair */
+  --on-accent: #ffffff;
+  --nav-bg: rgba(255, 255, 255, 0.97);
+  --shadow: 0 10px 30px rgba(0, 35, 105, 0.12);
 }

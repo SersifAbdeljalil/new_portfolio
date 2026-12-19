@@ -1,0 +1,114 @@
+.skills {
+  background-color: var(--bg);
+}
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-sm);
+}
+
+.skills__card {
+  padding: var(--space-md) var(--space-sm);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--blue);
+  border-radius: var(--radius);
+  background-color: var(--bg-alt);
+  transition: transform var(--transition), border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.skills__card:hover {
+  transform: translateY(-5px);
+  border-top-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.skills__card-title {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+}
+
+.skills__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Puce : contour par défaut, pleine pour une compétence principale */
+.skills__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+/* Pastille blanche : les logos noirs (Express, Next.js, OpenAI…) restent visibles sur le fond marine */
+.skills__logo {
+  width: 18px;
+  height: 18px;
+  padding: 2px;
+  border-radius: 4px;
+  background-color: var(--white);
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.skills__chip--main {
+  border-color: var(--blue);
+  background-color: var(--blue);
+  color: var(--white);
+  font-weight: 500;
+}
+
+/* Compétences transversales */
+.skills__soft {
+  margin-top: var(--space-lg);
+  text-align: center;
+}
+
+.skills__soft-title {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+}
+
+.skills__soft-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.skills__soft-list li {
+  padding: 0.5rem 1.2rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.skills__legend {
+  margin-top: var(--space-md);
+  text-align: center;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+@media (max-width: 1024px) {
+  .skills__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .skills__grid {
+    grid-template-columns: 1fr;
+  }
+}
