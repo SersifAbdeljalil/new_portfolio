@@ -1,0 +1,40 @@
+/* Palette, typographie et espacements partagés par tous les composants */
+:root {
+  /* Couleurs */
+  --navy: #002369;        /* fond principal */
+  --navy-dark: #001a4f;   /* sections alternées, cartes */
+  --navy-light: #0a3a8c;  /* bordures, survol */
+  --blue: #007eff;        /* boutons, liens */
+  --blue-hover: #0066d1;
+  --green: #96d228;       /* accents uniquement (jamais texte sur blanc) */
+  --white: #ffffff;
+  --text: #ffffff;
+  --text-muted: #b8c4e0;
+
+  /* Typographie */
+  --font-main: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-xs: 0.85rem;
+  --fs-sm: 0.95rem;
+  --fs-base: 1rem;
+  --fs-md: 1.25rem;
+  --fs-lg: 1.75rem;
+  --fs-xl: 2.5rem;
+  --fs-xxl: clamp(2.5rem, 6vw, 4rem);
+
+  /* Espacements */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 6rem;
+
+  /* Mise en page */
+  --container: 1150px;
+  --navbar-height: 70px;
+  --radius: 12px;
+  --radius-pill: 999px;
+
+  /* Effets */
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  --transition: 0.3s ease;
+}
