@@ -16,23 +16,42 @@ const INFOS = [
 
 const EMPTY_FORM = { name: '', email: '', subject: '', message: '' }
 
+// FormSubmit relaie le message vers EMAIL, sans serveur ni compte.
+// Le tout premier envoi déclenche un email d'activation à confirmer une seule fois.
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${EMAIL}`
+
 function Contact() {
   const [form, setForm] = useState(EMPTY_FORM)
-  const [sent, setSent] = useState(false)
+  // 'idle' | 'sending' | 'success' | 'error'
+  const [status, setStatus] = useState('idle')
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
-  // ponytail: pas de serveur, le formulaire ouvre la messagerie du visiteur (mailto).
-  // Pour un envoi direct sans messagerie, brancher Formspree ou EmailJS ici.
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    const subject = form.subject || `Contact portfolio – ${form.name}`
-    const body = `${form.message}\n\n${form.name}\n${form.email}`
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`
-    setSent(true)
-    setForm(EMPTY_FORM)
+    // Champ piège invisible : rempli seulement par les robots
+    if (e.target.elements._honey.value) return
+
+    setStatus('sending')
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email, // FormSubmit s'en sert comme adresse de réponse
+          message: form.message,
+          _subject: form.subject || `Portfolio – message de ${form.name}`,
+          _template: 'table',
+        }),
+      })
+      const data = await res.json()
+      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message)
+      setStatus('success')
+      setForm(EMPTY_FORM)
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -117,15 +136,36 @@ function Contact() {
               />
             </label>
 
-            <button type="submit" className="btn btn-primary contact__submit">
-              Envoyer le message
+            {/* Piège anti-spam, invisible pour les humains */}
+            <input
+              type="text"
+              name="_honey"
+              className="contact__honey"
+              tabIndex="-1"
+              autoComplete="off"
+              aria-hidden="true"
+            />
+
+            <button
+              type="submit"
+              className="btn btn-primary contact__submit"
+              disabled={status === 'sending'}
+            >
+              {status === 'sending' ? 'Envoi en cours…' : 'Envoyer le message'}
             </button>
 
-            {sent && (
-              <p className="contact__sent" role="status">
-                Votre messagerie s'est ouverte avec le message prêt à envoyer.
-              </p>
-            )}
+            <p className="contact__status" role="status" aria-live="polite">
+              {status === 'success' && (
+                <span className="contact__sent">
+                  Merci ! Votre message a bien été envoyé, je vous réponds rapidement.
+                </span>
+              )}
+              {status === 'error' && (
+                <span className="contact__error">
+                  L'envoi a échoué. Réessayez ou écrivez-moi directement à {EMAIL}.
+                </span>
+              )}
+            </p>
           </form>
         </div>
       </div>
