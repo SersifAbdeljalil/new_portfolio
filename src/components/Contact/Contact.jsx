@@ -19,7 +19,7 @@ const EMPTY_FORM = { name: '', email: '', subject: '', message: '' }
 // Web3Forms relaie le message vers l'email lié à cette clé.
 // La clé est publique par conception : elle ne permet que d'envoyer vers ta boîte.
 const FORM_ENDPOINT = 'https://api.web3forms.com/submit'
-const WEB3FORMS_KEY = 'COLLER_LA_CLE_ICI'
+const WEB3FORMS_KEY = 'ac6f2fc7-23aa-4c70-ad40-aa1f0ca48f83'
 
 function Contact() {
   const [form, setForm] = useState(EMPTY_FORM)
