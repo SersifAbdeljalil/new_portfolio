@@ -37,6 +37,8 @@ function Contact() {
       const res = await fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        // Abandon après 15 s si le service ne répond pas : affiche l'erreur
+        signal: AbortSignal.timeout(15000),
         body: JSON.stringify({
           name: form.name,
           email: form.email, // FormSubmit s'en sert comme adresse de réponse
